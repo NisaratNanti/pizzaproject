@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.pizzaproject.LoginController"
+      styleClass="root">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <!-- หัวข้อ -->
+    <Label text="THE PIZZA " styleClass="title-label"/>
+
+    <!-- ข้อความผิดพลาด -->
+    <Label fx:id="errorLabel" textFill="RED" styleClass="error-label"/>
+
+    <!-- ช่องกรอก -->
+    <VBox spacing="10" alignment="CENTER">
+        <TextField fx:id="usernameField" promptText="ชื่อผู้ใช้" styleClass="input-field"/>
+        <PasswordField fx:id="passwordField" promptText="รหัสผ่าน" styleClass="input-field"/>
+    </VBox>
+
+    <!-- ปุ่ม Login -->
+    <Button fx:id="loginButton" text="เข้าสู่ระบบ" defaultButton="true" styleClass="login-button" onAction="#handleLogin"/>
+
+    <!-- ลิงก์สมัครสมาชิก -->
+    <Hyperlink text="สมัครสมาชิกที่นี่" onAction="#handleRegisterLink" styleClass="register-link"/>
+
+</VBox>

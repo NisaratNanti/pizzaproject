@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="550.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pizzaproject.PizzaController">
+
+    <left>
+        <ListView fx:id="pizzaListView" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+    </left>
+
+    <center>
+        <VBox alignment="TOP_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets left="20.0" right="20.0" top="20.0" />
+            </BorderPane.margin>
+            <children>
+                <Label fx:id="pizzaNameLabel" text="กรุณษเลือกพิซซ่า" />
+                <Label fx:id="pizzaDescriptionLabel" text="..." wrapText="true" />
+                <Label text="เลือกขนาด:">
+                    <font><Font name="System Bold" size="14.0" /></font>
+                    <VBox.margin><Insets top="15.0" /></VBox.margin>
+                </Label>
+                <HBox spacing="15.0">
+                    <children>
+                        <RadioButton fx:id="sizeSRadio" mnemonicParsing="false" selected="true" text="S">
+                            <toggleGroup>
+                                <ToggleGroup fx:id="sizeToggleGroup" />
+                            </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="sizeMRadio" mnemonicParsing="false" text="M" toggleGroup="$sizeToggleGroup" />
+                        <RadioButton fx:id="sizeLRadio" mnemonicParsing="false" text="L" toggleGroup="$sizeToggleGroup" />
+                    </children>
+                </HBox>
+                <Label text="ท็อปปิ้งเสริม:">
+                    <font><Font name="System Bold" size="14.0" /></font>
+                    <VBox.margin><Insets top="15.0" /></VBox.margin>
+                </Label>
+                <CheckBox fx:id="extraCheeseCheck" mnemonicParsing="false" text="เพิ่มชีส (+39 บาท)" />
+                <CheckBox fx:id="pepperoniCheck" mnemonicParsing="false" text="เพิ่มเปปเปอโรนี (+49 บาท)" />
+                <CheckBox fx:id="mushroomsCheck" mnemonicParsing="false" text="เพิ่มเห็ด (+29 บาท)" />
+                <CheckBox fx:id="baconCheck" mnemonicParsing="false" text="เพิ่มเบคอน (+59 บาท)" />
+                <CheckBox fx:id="sausage"mnemonicParsing="false"text="ไส้กรอก (+19บาท)"/>
+                <CheckBox fx:id="ham"mnemonicParsing="false"text="แฮม(+30บาท)"/>
+
+
+
+
+                <Label fx:id="pizzaPriceLabel" text="ราคา: -" textFill="#ae0000">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                    <VBox.margin><Insets top="20.0" /></VBox.margin>
+                </Label>
+                <Button fx:id="addToCartButton" mnemonicParsing="false" onAction="#handleAddToCart" prefHeight="40.0" prefWidth="150.0" text="เพิ่มลงตะกร้า" />
+            </children>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox prefHeight="480.0" prefWidth="250.0" spacing="10.0" style="-fx-background-color: #f4f4f4;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <children>
+                <Label text="ตะกร้าสินค้า"><font><Font name="System Bold" size="20.0" /></font></Label>
+
+                <ListView fx:id="cartListView" prefHeight="300.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+
+                <CheckBox fx:id="dineInCheckBox" mnemonicParsing="false" text="ทานที่ร้าน (รับฟรีพิซซ่า!)" />
+
+                <Label fx:id="totalPriceLabel" text="ราคารวม: 0.00 บาท">
+                    <font><Font name="System Bold" size="16.0" /></font>
+                </Label>
+
+                <Button fx:id="confirmOrderButton" mnemonicParsing="false" onAction="#handleConfirmOrder" prefHeight="35.0" prefWidth="230.0" text="ยืนยันการสั่งซื้อและชำระเงิน">
+                    <VBox.margin><Insets top="10.0" /></VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+    </right>
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-border-color: lightgrey; -fx-border-width: 0 0 1 0;">
+            <children>
+                <VBox>
+                    <children>
+                        <Label fx:id="currentUserLabel" text="Welcome, Guest!"><font><Font name="System Italic" size="14.0" /></font></Label>
+                        <Label fx:id="promotionLabel" textFill="#008a05"><font><Font name="System Bold" size="14.0" /></font></Label>
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="เปลี่ยนวันที่ (สำหรับทดสอบ):" />
+                <DatePicker fx:id="datePickerForTest" onAction="#handleDateChange" />
+                <Button fx:id="manageMembershipButton" mnemonicParsing="false" onAction="#handleManageMembership" text="จัดการสมาชิก" />
+            </children>
+            <padding>
+                <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+            </padding>
+        </HBox>
+    </top>
+</BorderPane>
